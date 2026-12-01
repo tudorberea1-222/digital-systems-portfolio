@@ -12,6 +12,8 @@ This project focuses on digital waveform synthesis using the Basys3 and an exter
 
 ## 2. Design
 
+This block diagram shows a Direct Digital Synthesis (DDS) circuit that generates a digital sine wave. On each clock cycle, an adder and multiplexor loop counts continuously from 0 to 255 (addr_reg) to step through a lookup table storing pre-calculated wave values. The resulting 8-bit amplitude samples are synchronized through an output register and sent out via port JA[7:0] to an external DAC.
+
 <img width="1201" height="462" alt="image" src="https://github.com/user-attachments/assets/1a3145f3-5b9a-457e-8d4a-fe788af9a679" />
 
 
