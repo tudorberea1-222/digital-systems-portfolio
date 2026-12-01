@@ -42,9 +42,22 @@ Sim 2:
 
 For each scenario, explain:
 - What was tested
+Sim 1: Normal continuous operation of the digital sine wave generator with reset held low, enable held high, and a clock period of 100,000 ps
+Sim 2:
+  
 - Expected behaviour
+Sim 1: With enable active and reset inactive, the circuit should continuously step through all 256 ROM addresses on every rising clock edge, producing a smooth, periodic sine wave with a period of 25.6 us.
+Sim 2:  
+
+  
 - Observed results
+Sim 1: Both wave_out and JA output a continuous , periodic sine wave with consistent amplitude and frequency, confirming proper address wrapping and ROM lookup
+Sim 2:
+
+  
 - Any discrepancies and their resolution
+  Sim 1: None
+  Sim 2: None
 
 ## 5. Hardware
 
