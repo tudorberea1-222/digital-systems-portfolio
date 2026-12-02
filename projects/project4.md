@@ -26,7 +26,7 @@ Provide links to the relevant design files:
 - **Design source:** [https://github.com/tudorberea1-222/digital-systems-portfolio/blob/main/projects/project_4/wave_package.vhd]
   [https://github.com/tudorberea1-222/digital-systems-portfolio/blob/main/projects/project_4/wavegen.vhd]
 - **Testbench:** [https://github.com/tudorberea1-222/digital-systems-portfolio/blob/main/projects/project_4/wavegen.xdc]
-- **Constraints (XDC):** [Link]
+- **Constraints (XDC):** [https://github.com/tudorberea1-222/digital-systems-portfolio/blob/main/projects/project_4/wavegen_tb.vhd]
 
 Include relevant code snippets where appropriate.
 
