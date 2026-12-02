@@ -19,10 +19,6 @@ This block diagram shows a Direct Digital Synthesis (DDS) circuit that generates
 
 ## 3. Code
 
-Explain the key sections of your VHDL code and how they implement the required functionality.
-
-Provide links to the relevant design files:
-
 - **Design source:** [https://github.com/tudorberea1-222/digital-systems-portfolio/blob/main/projects/project_4/wave_package.vhd]
 --> Defines an 8-bit, 256 entry ROM array type and uses the sine_rom function to pre-calculate and scale one full sine wave period into unsigned values at compile time
   
