@@ -75,19 +75,20 @@ Include and discuss:
   
 - **Synthesized design:** <img width="350" height="507" alt="image" src="https://github.com/user-attachments/assets/982896b2-5678-42a1-aa20-80bed104a9b9" />
 
-
+--> Maps the elaborated RTL netlist onto physical Artix-7 primitives (LUTs, flip-flops, and I/O buffers) across the Basys3 device floorplan. At this stage, the logic cells and constrained I/O pins are instantiated, though internal routing and physical slice placement are not yet finalized.
   
   
 - **Implementation:** <img width="311" height="487" alt="image" src="https://github.com/user-attachments/assets/f258e998-1449-4f0f-bea9-db0ccc790cc2" />
 
-
+--> Places and routes the synthesized logic slice tightly inside clock region X1Y1 directly adjacent to the PMOD JA output pins on the right edge to minimize propagation delay
   
 - **Resource utilization:** <img width="772" height="357" alt="image" src="https://github.com/user-attachments/assets/5b9b940d-a5f0-465b-9c4a-1ef1a6cd8ce2" />
 
-
+--> The design uses minimal FPGA logic, only 35 LUTs and 32 Flip-Flops out of the available Artix-7 resources, since the 256-entry ROM synthesizes efficiently into distributed LUT memory. 19 I/O pins are utilized for the clock, reset, enable switch, and dual 8-bit output buses.
   
 - **Hardware testing:** Observed behaviour on the Basys3 board compared with expected functionality
 
+-->When enable is toggled high on the Basys3 board, an oscilloscope connected to PMOD Header JA displays a smooth, continuous sine wave matching the simulated frequency. Pressing the center reset button immediately zeroes the output voltage, and releasing it restarts the waveform cleanly.
 
 ## 6. Reflection
 
