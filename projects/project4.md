@@ -71,7 +71,7 @@ Include and discuss:
 
 - **Elaborated design:** <img width="1193" height="337" alt="image" src="https://github.com/user-attachments/assets/a99882e7-bef9-433f-a115-107c35dea09a" />
 
-
+--> The schematic synthesizes the address counter using an adder, multiplexer, and 8-bit register that wraps back to 0 at 255 when enable is high. The current address feeds into the inferred ROM block, which outputs each 8-bit sample to the output register (sine_vector_reg) driving JA[7:0] and wave_out[7:0]
   
 - **Synthesized design:** <img width="350" height="507" alt="image" src="https://github.com/user-attachments/assets/982896b2-5678-42a1-aa20-80bed104a9b9" />
 
