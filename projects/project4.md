@@ -24,10 +24,16 @@ Explain the key sections of your VHDL code and how they implement the required f
 Provide links to the relevant design files:
 
 - **Design source:** [https://github.com/tudorberea1-222/digital-systems-portfolio/blob/main/projects/project_4/wave_package.vhd]
+--> Defines an 8-bit, 256 entry ROM array type and uses the sine_rom function to pre-calculate and scale one full sine wave period into unsigned values at compile time
+  
   [https://github.com/tudorberea1-222/digital-systems-portfolio/blob/main/projects/project_4/wavegen.vhd]
+--> Uses a synchronous process with reset and enable controls to step through sine_table on each rising clock edge, wrapping addr back to 0 at max_address to output a continuous digital sine wave on wave_out and JA.
+  
 - **Testbench:** [https://github.com/tudorberea1-222/digital-systems-portfolio/blob/main/projects/project_4/wavegen.xdc]
-- **Constraints (XDC):** [https://github.com/tudorberea1-222/digital-systems-portfolio/blob/main/projects/project_4/wavegen_tb.vhd]
+--> Drives the design with a 100 ns clock, applies an initial reset pulse, and asserts enable to verify periodic waveform generation in simulation 
 
+- **Constraints (XDC):** [https://github.com/tudorberea1-222/digital-systems-portfolio/blob/main/projects/project_4/wavegen_tb.vhd]
+--> Maps clock to the Basys3 100 MHz oscillator (W5), enable to switch SW0, reset to the center push button, and JA[7:0] to PMOD Header JA for DAC output
 
 ## 4. Simulation
 
