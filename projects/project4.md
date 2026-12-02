@@ -43,16 +43,16 @@ Sim 2:
 For each scenario, explain:
 - What was tested
 Sim 1: Normal continuous operation of the digital sine wave generator with reset held low, enable held high, and a clock period of 100,000 ps
-Sim 2:
+Sim 2: Extended continuous operation over a wider time window with reset held low, enable held high, and a clock period of 100,000 ps, along with observing the individual bit transistions of wave_out[7:0]
   
 - Expected behaviour
 Sim 1: With enable active and reset inactive, the circuit should continuously step through all 256 ROM addresses on every rising clock edge, producing a smooth, periodic sine wave with a period of 25.6 us.
-Sim 2:  
+Sim 2: Across multiple consecutive periods, the circuit should repeatedly wrap from address 255 back to 0 without drifting, generating a steady sine wave where the most significant bit toggles once per cycle and lower bits toggle at progressively higher frequencies.  
 
   
 - Observed results
 Sim 1: Both wave_out and JA output a continuous , periodic sine wave with consistent amplitude and frequency, confirming proper address wrapping and ROM lookup
-Sim 2:
+Sim 2: wave_out[7:0] and JA[7:0] produce nearly 9 continuous, identical sine wave cycles over the 230 us window, and the expanded bits show clean, synchronized binary transistions without missed samples.
 
   
 - Any discrepancies and their resolution
@@ -82,12 +82,16 @@ Include and discuss:
   
 - **Hardware testing:** Observed behaviour on the Basys3 board compared with expected functionality
 
-Include screenshots, tables, or photographs where appropriate.
 
 ## 6. Reflection
 
-Discuss:
+Technical challenges: The hardest part was figuring out the math to make the triangle wave ramp run smoothly up and back down using the same address counter as the other waves. I fixed this by splitting the counter at the halfway mark, doubling the count to go up in the first half, and subtracting it from 255 to back down in the second half.
 
-- Technical challenges encountered and how they were resolved
-- What you learned from the project
-- How the work relates to digital design concepts and theory covered in the course
+What I learned: I learned how to generate different waveforms in VHDL using lookup tables and basic math logic, and how to test them in Vivado before running it on the Basys3 board.
+
+How the work relates to the course: This project ties directly into the sequential and combinational logic we covered in class, like using synchronous counters, clock enables, and asynchronous resets to step through memory.
+
+
+
+
+
