@@ -42,7 +42,6 @@ Sim 2:
 <img width="1191" height="586" alt="image" src="https://github.com/user-attachments/assets/cace29d3-9781-4354-9af0-0c5bf54ac885" />
 
 
-For each scenario, explain:
 - What was tested
 Sim 1: Normal continuous operation of the digital sine wave generator with reset held low, enable held high, and a clock period of 100,000 ps
 Sim 2: Extended continuous operation over a wider time window with reset held low, enable held high, and a clock period of 100,000 ps, along with observing the individual bit transistions of wave_out[7:0]
@@ -63,7 +62,6 @@ Sim 2: wave_out[7:0] and JA[7:0] produce nearly 9 continuous, identical sine wav
 
 ## 5. Hardware
 
-Include and discuss:
 
 - **Elaborated design:** <img width="1193" height="337" alt="image" src="https://github.com/user-attachments/assets/a99882e7-bef9-433f-a115-107c35dea09a" />
 
@@ -82,7 +80,7 @@ Include and discuss:
 
 --> The design uses minimal FPGA logic, only 35 LUTs and 32 Flip-Flops out of the available Artix-7 resources, since the 256-entry ROM synthesizes efficiently into distributed LUT memory. 19 I/O pins are utilized for the clock, reset, enable switch, and dual 8-bit output buses.
   
-- **Hardware testing:** Observed behaviour on the Basys3 board compared with expected functionality
+- **Hardware testing:** 
 
 -->When enable is toggled high on the Basys3 board, an oscilloscope connected to PMOD Header JA displays a smooth, continuous sine wave matching the simulated frequency. Pressing the center reset button immediately zeroes the output voltage, and releasing it restarts the waveform cleanly.
 
