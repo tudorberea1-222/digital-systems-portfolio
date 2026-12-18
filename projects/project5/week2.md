@@ -9,7 +9,7 @@ During week 2, our team developed and verified real-time digital audio acquisiti
 
 ## 2. Design Summary
 
-
+The system uses the arduino-pico framework's PIO-based I2S library to manage audio peripherals independently of the main
 
 ## 3. Testing and Results
 
