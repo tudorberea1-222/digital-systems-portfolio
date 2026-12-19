@@ -15,7 +15,9 @@ During Week 2, our team focused on hardware assembly and initial I²S software s
   * **MAX98357A Amplifier (Output):** Wired to `5V` (`VBUS`) and `GND`, `DIN` (Data Out) → `GP15`, `BCLK` → `GP13`, `LRC` (WS) → `GP14`, and the speaker terminals connected to `SPK+` and `SPK−` 
 * **Software Configuration & Intended Sample Flow:**
   * Initialized separate I²S input (`i2sIn`) and output (`i2sOut`) interfaces targeting a **16 kHz** sampling rate (`SAMPLE_RATE = 16000`) with DMA buffering (`setBuffers(8, 256)`).
-  * In the intended pass-through pipeline, raw 32-bit microphone samples are read from `GP22`, scaled to 16-bit signed integers, and written out via `GP15` to drive the MAX98357A amplifier 
+  * In the intended pass-through pipeline, raw 32-bit microphone samples are read from `GP22`, scaled to 16-bit signed integers, and written out via `GP15` to drive the MAX98357A amplifier
+  * Wiring Diagram: <img width="1152" height="864" alt="image_ba022fc2" src="https://github.com/user-attachments/assets/9adcceff-a4b8-4ce9-a625-ac9c4b61476d" />
+
 
 ## 3. Testing and Results
 
