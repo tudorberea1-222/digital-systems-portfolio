@@ -39,7 +39,7 @@ Audio samples are processed sample-by-sample inside `loop()` and paced automatic
 ## 5. Individual Contributions
 
 
-* **[Matieu]:** Fixed the code from week 2 to actually have the tremolo effect up and running
+* **[Mathieu]:** Fixed the code from week 2 to actually have the tremolo effect up and running
 * **[Tudor]:** Assisted with troubleshooting code and staying up to date on the needs of the projet
 
 ## 6. Next Steps
