@@ -1,0 +1,121 @@
+#include <Arduino.h>
+#include <I2S.h>
+#include <math.h>
+#include "test_audio.h" // <-- Generated header containing TEST_AUDIO[] and TEST_AUDIO_LEN
+
+// ==========================================
+// Pin Definitions
+// ==========================================
+constexpr uint8_t LED_PIN      = 25;
+
+// Microphone (Arduino I2S Input) - COMMENTED OUT FOR FILE TEST
+// constexpr uint8_t MIC_SD_PIN   = 22; // Data In (SD)
+// constexpr uint8_t MIC_BCLK_PIN = 27; // BCLK = pin, LRCLK/WS = pin + 1
+
+// Speaker (Arduino I2S Output)
+constexpr uint8_t SPK_DOUT_PIN = 15; // Data Out (DIN)
+constexpr uint8_t SPK_BCLK_PIN = 13; // BCLK = pin, LRCLK/WS = pin + 1
+
+// ==========================================
+// Audio & Tremolo Settings
+// ==========================================
+constexpr uint32_t SAMPLE_RATE      = 16000;
+constexpr float    TREMOLO_RATE_HZ  = 2.5f;  // sweep speed
+constexpr float    TREMOLO_DEPTH    = 0.65f; // 0.0 = off, 1.0 = full volume dip
+
+// I2S i2sIn(INPUT); // <-- COMMENTED OUT
+I2S i2sOut(OUTPUT);
+
+void setup() {
+    Serial.begin(115200);
+
+    // 1. Setup Microphone - COMMENTED OUT
+    /*
+    i2sIn.setDATA(MIC_SD_PIN);
+    i2sIn.setBCLK(MIC_BCLK_PIN);
+    i2sIn.setBitsPerSample(32);
+    i2sIn.setBuffers(8, 256);
+
+    if (!i2sIn.begin(SAMPLE_RATE)) {
+        Serial.println("Mic init failed!");
+        while (true) delay(100);
+    }
+    */
+
+    // 2. Setup Speaker at matching 16 kHz, 16-bit
+    i2sOut.setDATA(SPK_DOUT_PIN);
+    i2sOut.setBCLK(SPK_BCLK_PIN);
+    i2sOut.setBitsPerSample(16);
+    i2sOut.setBuffers(8, 256);
+
+    if (!i2sOut.begin(SAMPLE_RATE)) {
+        Serial.println("Speaker init failed!");
+        while (true) delay(100);
+    }
+}
+
+void loop() {
+    static uint32_t sampleIdx = 0;
+
+    static int32_t dcOffset = 0;
+    static int32_t lpLow = 0;         // Low-frequency state for high-pass filter
+    static int32_t lpOut = 0;         // Smoothed state for low-pass filter
+
+    // LFO phase accumulator (0.0 to TWO_PI)
+    static float lfoPhase = 0.0f;
+    constexpr float TWO_PI_F = 6.28318530718f;
+    constexpr float PHASE_INC = (TWO_PI_F * TREMOLO_RATE_HZ) / static_cast<float>(SAMPLE_RATE);
+
+    // Read next 16-bit sample from flash array and loop seamlessly
+    int32_t rawSample = static_cast<int32_t>(TEST_AUDIO[sampleIdx]);
+    sampleIdx++;
+    if (sampleIdx >= TEST_AUDIO_LEN) {
+        sampleIdx = 0;
+    }
+
+    // 1. Remove constant DC offset
+    dcOffset += (rawSample - dcOffset) >> 8;
+    int32_t centered = rawSample - dcOffset;
+
+    // 2. High-pass filter to cut low rumble
+    lpLow += (centered - lpLow) >> 6;
+    int32_t highPassed = centered - lpLow;
+
+    // 3. Low-pass filter set to >> 2
+    lpOut += (highPassed - lpOut) >> 2;
+
+    // 4. Gain step (already 16-bit, so no >> 16 shift needed; adjust multiplier for volume)
+    int32_t scaled = lpOut; // Optional: multiply/divide here if too loud or quiet (e.g., lpOut >> 1 for half volume)
+
+    // 5. Tremolo modulation (unipolar 0..1 wave -> 0..256 fixed gain)
+    float lfoNorm = 0.5f * (1.0f + sinf(lfoPhase));
+    lfoPhase += PHASE_INC;
+    if (lfoPhase >= TWO_PI_F) {
+        lfoPhase -= TWO_PI_F;
+    }
+
+    float gainFloat = 1.0f - (TREMOLO_DEPTH * (1.0f - lfoNorm));
+    int32_t tremoloGain256 = static_cast<int32_t>(gainFloat * 256.0f);
+    scaled = (scaled * tremoloGain256) >> 8;
+
+    // 6. Peak limiter (raised from 2500 since pre-recorded WAVs use full 16-bit range)
+    constexpr int32_t MAX_LIMIT = 12000;
+    if (scaled > MAX_LIMIT) scaled = MAX_LIMIT;
+    if (scaled < -MAX_LIMIT) scaled = -MAX_LIMIT;
+
+    int16_t cleanSample = static_cast<int16_t>(scaled);
+
+    // Blocks until I2S TX buffer accepts the sample, pacing the loop at 16 kHz
+    i2sOut.write16(cleanSample, cleanSample);
+}
+
+void setup1() {
+    pinMode(LED_PIN, OUTPUT);
+}
+
+void loop1() {
+    digitalWrite(LED_PIN, HIGH);
+    delay(500);
+    digitalWrite(LED_PIN, LOW);
+    delay(500);
+}
