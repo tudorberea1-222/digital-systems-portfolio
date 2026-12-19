@@ -9,7 +9,9 @@ During week 2, our team developed and verified real-time digital audio acquisiti
 
 ## 2. Design Summary
 
-The system uses the arduino-pico framework's PIO-based I2S library to manage audio peripherals independently of the main
+Using the arduino-pico I2S library, we configured I2sIn(INPUT) (32-bit) and i2sOut(OUTPUT) (16-bit) at SAMPLE_RATE (16 kHz) with DMA buffers via setDATA(), setBCLK(), setBitsPerSample(), setBuffers(8, 256), and begin(SAMPLE_RATE):
+• Connections: The INMP441 mic wires to 3.3V/GND, SCK→GP27 (MIC_BCLK_PIN), WS→GP28, and SD→GP22 (MIC_SD_PIN). The MAX98357A amp wires to 5V/GND, BCLK→GP13 (SPK_BCLK_PIN), LRC→GP14, DIN→GP15 (SPK_DOUT_PIN), and the speaker on SPK+/SPK− 
+• Sample Flow: Samples are captured from the mic input (and verified using TEST_AUDIO[] from test_audio.h), passed through DC offset removal, high-pass/low-pass filters, and a peak limiter (MAX_LIMIT), and streamed stereo to the speaker via i2sOut.write16(cleanSample, cleanSample) 
 
 ## 3. Testing and Results
 
