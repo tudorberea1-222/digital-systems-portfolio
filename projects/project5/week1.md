@@ -25,7 +25,7 @@ Solution: Just for this week we tested the board on the Arduino IDE
 
 For each group member, state the specific tasks completed and provide a link or other evidence of their contribution. Use short bullet points; no table is required.
 
-- **[Matieu]:** : Configured the development environment, installed RP 2040 board packages, and verified USB flashing.
+- **[Mathieu]:** : Configured the development environment, installed RP 2040 board packages, and verified USB flashing.
 - **[Tudor]:** : Wrote, uploaded, and tested the onboard LED blink verification program on the Raspberry Pi Pico.
 
 
