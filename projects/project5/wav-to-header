@@ -1,0 +1,43 @@
+import wave, struct
+
+TARGET_RATE = 16000
+
+with wave.open("test_500hz.wav", "rb") as w:
+    channels = w.getnchannels()
+    sampwidth = w.getsampwidth()
+    src_rate = w.getframerate()
+    frames = w.readframes(w.getnframes())
+
+assert sampwidth == 2, f"Expected 16-bit PCM WAV, got {sampwidth * 8}-bit"
+
+# Unpack all 16-bit samples and average to mono if stereo
+raw = struct.unpack(f"<{len(frames) // 2}h", frames)
+if channels > 1:
+    mono = [sum(raw[i:i+channels]) // channels for i in range(0, len(raw), channels)]
+else:
+    mono = list(raw)
+
+# Resample to 16,000 Hz if needed
+if src_rate != TARGET_RATE:
+    out_len = int(len(mono) * TARGET_RATE / src_rate)
+    resampled = []
+    for i in range(out_len):
+        pos = i * src_rate / TARGET_RATE
+        idx = int(pos)
+        frac = pos - idx
+        s0 = mono[idx]
+        s1 = mono[min(idx + 1, len(mono) - 1)]
+        resampled.append(int(s0 + frac * (s1 - s0)))
+    mono = resampled
+
+# Write into src/ (PlatformIO) or current folder
+with open("src/test_audio.h", "w") as f:
+    f.write("#pragma once\n#include <stdint.h>\n\n")
+    f.write(f"constexpr uint32_t TEST_AUDIO_LEN = {len(mono)};\n")
+    f.write("const int16_t TEST_AUDIO[] = {\n")
+    for i in range(0, len(mono), 16):
+        chunk = ", ".join(str(s) for s in mono[i:i+16])
+        f.write(f"    {chunk},\n")
+    f.write("};\n")
+
+print(f"Wrote {len(mono)} samples ({len(mono)/TARGET_RATE:.2f}s) to src/test_audio.h")
